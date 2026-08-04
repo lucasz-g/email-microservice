@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres-user-db
+    environment:
+      POSTGRES_DB: ms-user-ms
+      POSTGRES_USER: postgres-user
+      POSTGRES_PASSWORD: postgres-password
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres-user-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-user-data:
